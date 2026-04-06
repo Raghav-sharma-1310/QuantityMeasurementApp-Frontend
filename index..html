@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quantity Measurement - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="auth-body">
+
+  <div id="toast">
+    <span id="toastIcon"></span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <div class="wrapper">
+
+    <div class="left-panel auth-left">
+      <div class="illustration-ring">
+        <img src="app-icon.png" alt="Quantity Measurement Icon" class="app-icon" />
+      </div>
+      <div class="brand-info">
+        <div class="brand-name">Quantity<br/>Measurement</div>
+        <div class="brand-tagline">Precision at your fingertips</div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+
+      <div class="tabs">
+        <button class="tab-btn" id="loginTab" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn active" id="signupTab" onclick="switchTab('signup')">Signup</button>
+      </div>
+
+      <div class="card-stack">
+        
+        <div class="form-panel" id="loginForm">
+          <div class="success-screen" id="loginSuccess">
+            <div class="success-circle">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </div>
+            <div class="success-title">Welcome back!</div>
+            <div class="success-sub">
+              Logged in as <span class="success-user" id="loginUserName"></span>.
+              Redirecting to your dashboard…
+            </div>
+          </div>
+
+          <div id="loginFields">
+            <div class="field">
+              <label>Email Id</label>
+              <div class="input-wrap">
+                <input type="email" id="loginEmail" placeholder="....Enter Email...."
+                  autocomplete="email" oninput="clearFieldErr(this,'loginEmailErr')"/>
+              </div>
+              <div class="err-msg" id="loginEmailErr">Please enter a valid email address.</div>
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <div class="input-wrap">
+                <input type="password" id="loginPw" placeholder="....Enter Password...."
+                  autocomplete="current-password" oninput="clearFieldErr(this,'loginPwErr')"/>
+                <button class="toggle-pw" onclick="togglePw('loginPw',this)" type="button" aria-label="Toggle password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="err-msg" id="loginPwErr">Incorrect password.</div>
+            </div>
+            <div class="forgot-row">
+              <a href="#" onclick="openForgot(event)">Forgot password?</a>
+            </div>
+            <button class="submit-btn" id="loginBtn" onclick="handleLogin()">
+              <div class="spinner"></div>
+              <span class="btn-text">Login</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-panel active" id="signupForm">
+          <div class="success-screen" id="signupSuccess">
+            <div class="success-circle">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </div>
+            <div class="success-title">Account Created!</div>
+            <div class="success-sub">
+              Welcome, <span class="success-user" id="signupUserName"></span>!
+              Your dashboard is ready. Log in to start exploring.
+            </div>
+            <button type="button" class="back-btn" onclick="goToLogin()">Login Now →</button>
+          </div>
+
+          <div id="signupFields">
+            <div class="field">
+              <label>Full Name</label>
+              <div class="input-wrap">
+                <input type="text" id="signupName" placeholder="Enter Full Name"
+                  autocomplete="name" oninput="clearFieldErr(this,'signupNameErr')"/>
+              </div>
+              <div class="err-msg" id="signupNameErr">Please enter your full name.</div>
+            </div>
+            <div class="field">
+              <label>Email Id</label>
+              <div class="input-wrap">
+                <input type="email" id="signupEmail" placeholder="Enter Email"
+                  autocomplete="email" oninput="clearFieldErr(this,'signupEmailErr')"/>
+              </div>
+              <div class="err-msg" id="signupEmailErr">Please enter a valid email address.</div>
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <div class="input-wrap">
+                <input type="password" id="signupPw" placeholder="Enter Password Min. 6 characters"
+                  autocomplete="new-password" oninput="checkStrength(this)"/>
+                <button class="toggle-pw" onclick="togglePw('signupPw',this)" type="button" aria-label="Toggle password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="pw-strength">
+                <div class="pw-bar" id="bar1"></div>
+                <div class="pw-bar" id="bar2"></div>
+                <div class="pw-bar" id="bar3"></div>
+                <div class="pw-bar" id="bar4"></div>
+              </div>
+              <div class="pw-label" id="pwLabel"></div>
+              <div class="err-msg" id="signupPwErr">Password must be at least 6 characters.</div>
+            </div>
+            <div class="field">
+              <label>Mobile Number</label>
+              <div class="input-wrap">
+                <input type="tel" id="signupMobile" placeholder="Enter Mobile Number"
+                  autocomplete="tel" oninput="clearFieldErr(this,'signupMobileErr')"/>
+              </div>
+              <div class="err-msg" id="signupMobileErr">Please enter a valid 10-digit mobile number.</div>
+            </div>
+            <button class="submit-btn" id="signupBtn" onclick="handleSignup()">
+              <div class="spinner"></div>
+              <span class="btn-text">Signup</span>
+            </button>
+          </div>
+        </div>
+
+      </div><div class="forgot-overlay" id="forgotOverlay">
+        <button class="back-link" onclick="closeForgot()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Back to Login
+        </button>
+        <div class="forgot-title">Forgot Password?</div>
+        <div class="forgot-sub">Enter your registered email and we'll send you a password reset link.</div>
+        <div class="field">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <input type="email" id="forgotEmail" placeholder="Enter Email"
+              oninput="clearFieldErr(this, 'forgotErr')"/>
+          </div>
+          <div class="err-msg" id="forgotErr">Please enter a valid email address.</div>
+        </div>
+        <button class="submit-btn" id="forgotBtn" onclick="handleForgot()">
+          <div class="spinner"></div>
+          <span class="btn-text">Send Reset Link</span>
+        </button>
+      </div>
+
+    </div></div><script src="app.js"></script>
+</body>
+</html>
